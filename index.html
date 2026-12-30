@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050711">
+    <meta name="description"
+          content="A high-quality neon sci-fi platformer game.">
+
+    <title>TRAP DEVIL - Impossible Escape</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="game.js" defer></script>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+    <!-- =========================
+         TOP NAVIGATION
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+            <div class="brand-symbol">T</div>
+
+            <div class="brand-info">
+                <span class="brand-name">
+                    TRAP <strong>DEVIL</strong>
+                </span>
+
+                <span class="brand-subtitle">
+                    IMPOSSIBLE ESCAPE
+                </span>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+
+            <button
+                class="icon-button"
+                id="sound-btn"
+                type="button"
+                aria-label="Toggle sound"
+                aria-pressed="true">
+
+                <span id="sound-icon">♫</span>
+
+                <span class="button-label">
+                    SOUND
+                </span>
+
+            </button>
+
+            <button
+                class="icon-button"
+                id="pause-btn"
+                type="button"
+                disabled
+                aria-label="Pause game">
+
+                <span>Ⅱ</span>
+
+                <span class="button-label">
+                    PAUSE
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN GAME AREA
+    ========================== -->
+
+    <main class="main-content">
+
+        <section class="game-section">
+
+            <!-- GAME HUD -->
+
+            <div class="game-hud">
+
+                <div class="hud-left">
+
+                    <div class="hud-item">
+                        <span class="hud-label">
+                            CURRENT LEVEL
+                        </span>
+
+                        <div class="level-display">
+                            <span id="level-current">
+                                01
+                            </span>
+
+                            <span class="level-divider">
+                                /
+                            </span>
+
+                            <span id="level-total">
+                                25+
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="hud-item level-name-box">
+
+                        <span class="hud-label">
+                            LOCATION
+                        </span>
+
+                        <span
+                            class="level-name"
+                            id="level-name">
+
+                            NEON FACTORY
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hud-right">
+
+                    <div class="hud-item">
+
+                        <span class="hud-label">
+                            DEATHS
+                        </span>
+
+                        <span
+                            class="death-counter"
+                            id="death-count">
+
+                            000
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME PROGRESS -->
+
+            <div class="progress-container">
+
+                <div class="progress-track"
+                     id="progress-track"
+                     role="progressbar"
+                     aria-label="Level progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     aria-valuenow="0">
+
+                    <div
+                        class="progress-fill"
+                        id="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CANVAS AND OVERLAY -->
+
+            <div class="game-viewport" id="game-viewport">
+
+                <canvas
+                    id="game-canvas"
+                    width="1280"
+                    height="720"
+                    aria-label="Trap Devil platform game">
+
+                    Your browser does not support HTML5 Canvas.
+
+                </canvas>
+
+
+                <!-- SCREEN OVERLAY -->
+
+                <div
+                    class="screen-overlay"
+                    id="screen-overlay"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="overlay-title">
+
+                    <div class="overlay-content">
+
+                        <div class="overlay-decoration">
+
+                            <span class="decoration-line"></span>
+
+                            <span class="decoration-label"
+                                  id="overlay-kicker">
+
+                                THE IMPOSSIBLE CHALLENGE
+
+                            </span>
+
+                            <span class="decoration-line"></span>
+
+                        </div>
+
+
+                        <h1 id="overlay-title">
+                            TRAP
+                            <span>DEVIL</span>
+                        </h1>
+
+
+                        <p
+                            class="overlay-description"
+                            id="overlay-message">
+
+                            Every step is a trap.
+                            Every jump is a risk.
+                            Can you escape?
+
+                        </p>
+
+
+                        <div class="overlay-actions">
+
+                            <button
+                                class="primary-button"
+                                id="primary-action"
+                                type="button">
+
+                                START GAME
+
+                                <span>→</span>
+
+                            </button>
+
+
+                            <button
+                                class="secondary-button"
+                                id="secondary-action"
+                                type="button"
+                                hidden>
+
+                                RESTART
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="overlay-footer"
+                             id="overlay-hint">
+
+                            <span class="online-indicator"></span>
+
+                            PREPARE YOURSELF
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GAME NOTIFICATION -->
+
+                <div
+                    class="game-notification"
+                    id="game-notification"
+                    aria-live="polite"
+                    hidden>
+
+                    LEVEL START
+
+                </div>
+
+
+                <!-- MOBILE CONTROL OVERLAY -->
+
+                <div class="mobile-control-layer"
+                     id="mobile-controls">
+
+                    <div class="mobile-direction-controls">
+
+                        <button
+                            class="touch-button"
+                            id="touch-left"
+                            type="button"
+                            aria-label="Move left">
+
+                            ◀
+
+                        </button>
+
+                        <button
+                            class="touch-button"
+                            id="touch-right"
+                            type="button"
+                            aria-label="Move right">
+
+                            ▶
+
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="touch-button jump-button"
+                        id="touch-jump"
+                        type="button"
+                        aria-label="Jump">
+
+                        JUMP
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- GAME FOOTER -->
+
+            <div class="game-footer">
+
+                <div class="objective">
+
+                    <span class="objective-icon">✦</span>
+
+                    <span id="status-text">
+                        REACH THE EXIT PORTAL
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="restart-button"
+                    id="restart-btn"
+                    type="button">
+
+                    ↻ RESTART LEVEL
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             CONTROL INFORMATION
+        ========================== -->
+
+        <section class="control-panel">
+
+            <div class="control-heading">
+
+                <span class="section-indicator"></span>
+
+                CONTROL SYSTEM
+
+            </div>
+
+
+            <div class="control-grid">
+
+                <div class="control-card">
+
+                    <div class="key-group">
+
+                        <kbd>A</kbd>
+
+                        <span class="key-separator">/</span>
+
+                        <kbd>D</kbd>
+
+                    </div>
+
+                    <div class="control-description">
+
+                        <strong>MOVE</strong>
+
+                        <span>Left / Right</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-card">
+
+                    <div class="key-group">
+
+                        <kbd>SPACE</kbd>
+
+                    </div>
+
+                    <div class="control-description">
+
+                        <strong>JUMP</strong>
+
+                        <span>Double Jump</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-card">
+
+                    <div class="key-group">
+
+                        <kbd>ESC</kbd>
+
+                    </div>
+
+                    <div class="control-description">
+
+                        <strong>PAUSE</strong>
+
+                        <span>Game Control</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="control-card">
+
+                    <div class="key-group">
+
+                        <kbd>R</kbd>
+
+                    </div>
+
+                    <div class="control-description">
+
+                        <strong>RESTART</strong>
+
+                        <span>Level Start</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="site-footer">
+
+        <div class="footer-brand">
+
+            TRAP DEVIL
+
+        </div>
+
+        <div class="footer-center">
+
+            BUILT FOR THE BRAVE
+
+        </div>
+
+        <div class="footer-version">
+
+            GAME ENGINE V1.0
+
+        </div>
+
+    </footer>
+
+</div>
+
+</body>
+</html>
